@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaFlowPro — Курсы</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">LinguaFlow<span>Pro</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="courses.html" class="nav-link active">Курсы</a>
+            </nav>
+            <a href="#calculator" class="btn btn-primary">Запись</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Каталог курсов -->
+        <section class="courses-catalog-section">
+            <div class="container">
+                <h1 class="section-title">Каталог курсов</h1>
+                <p class="section-subtitle">Выберите подходящую программу и рассчитайте стоимость обучения.</p>
+
+                <div class="courses-grid">
+                    <article class="course-card">
+                        <h3 class="course-title">Разговорный английский</h3>
+                        <p class="course-price">от 800 ₽ / урок</p>
+                        <p class="course-description">
+                            Снятие языкового барьера, активная практика речи и пополнение словарного запаса.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+
+                    <article class="course-card">
+                        <h3 class="course-title">Деловой английский</h3>
+                        <p class="course-price">от 1 200 ₽ / урок</p>
+                        <p class="course-description">
+                            Ведение переговоров, бизнес-переписка, подготовка презентаций и интервью.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+
+                    <article class="course-card">
+                        <h3 class="course-title">Подготовка к IELTS / TOEFL</h3>
+                        <p class="course-price">от 1 400 ₽ / урок</p>
+                        <p class="course-description">
+                            Стратегии сдачи международных экзаменов, разбор типовых заданий и пробные тесты.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Калькулятор стоимости -->
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="calculator-card">
+                    <h2 class="calculator-title">Калькулятор стоимости</h2>
+                    <p class="calculator-subtitle">Настройте параметры обучения для расчета точной цены</p>
+
+                    <form class="calculator-form">
+                        <div class="calculator-inputs">
+                            <div class="form-group">
+                                <label for="duration">Продолжительность занятия</label>
+                                <input type="text" id="duration" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="lessons-count">Количество занятий в месяц</label>
+                                <input type="text" id="lessons-count" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="tariff-selection">
+                            <p class="tariff-label">Выберите тариф</p>
+                            <div class="tariff-grid">
+                                <label class="tariff-card">
+                                    <input type="radio" name="tariff" value="standard" checked hidden>
+                                    <div class="tariff-content">
+                                        <h4>Стандарт</h4>
+                                        <p>Занятия в мини-группах до 6 человек. Доступ к платформе.</p>
+                                    </div>
+                                </label>
+
+                                <label class="tariff-card">
+                                    <input type="radio" name="tariff" value="individual" hidden>
+                                    <div class="tariff-content">
+                                        <h4>Индивидуальный</h4>
+                                        <p>Персональный преподаватель и составление личной программы.</p>
+                                    </div>
+                                </label>
+
+                                <label class="tariff-card">
+                                    <input type="radio" name="tariff" value="premium" hidden>
+                                    <div class="tariff-content">
+                                        <h4>Премиум</h4>
+                                        <p>Носитель языка, круглосуточная поддержка и гибкий график.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="calculator-action">
+                            <button type="submit" class="btn btn-primary btn-large">Запись</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/slider.js"></script>
+</body>
+
+</html>
