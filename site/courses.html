@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaFlowPro — Курсы</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">LinguaFlow<span>Pro</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="courses.html" class="nav-link active">Курсы</a>
+            </nav>
+            <a href="#calculator" class="btn btn-primary">Запись</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Каталог курсов -->
+        <section class="courses-catalog-section">
+            <div class="container">
+                <h1 class="section-title">Каталог курсов</h1>
+                <p class="section-subtitle">Выберите подходящую программу и рассчитайте стоимость обучения.</p>
+
+                <div class="courses-grid">
+                    <article class="course-card">
+                        <h3 class="course-title">Разговорный английский</h3>
+                        <p class="course-price">от 800 ₽ / урок</p>
+                        <p class="course-description">
+                            Снятие языкового барьера, активная практика речи и пополнение словарного запаса.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+
+                    <article class="course-card">
+                        <h3 class="course-title">Деловой английский</h3>
+                        <p class="course-price">от 1 200 ₽ / урок</p>
+                        <p class="course-description">
+                            Ведение переговоров, бизнес-переписка, подготовка презентаций и интервью.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+
+                    <article class="course-card">
+                        <h3 class="course-title">Подготовка к IELTS / TOEFL</h3>
+                        <p class="course-price">от 1 400 ₽ / урок</p>
+                        <p class="course-description">
+                            Стратегии сдачи международных экзаменов, разбор типовых заданий и пробные тесты.
+                        </p>
+                        <a href="#calculator" class="btn btn-outline">Записаться</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Калькулятор стоимости -->
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="poly-calc" data-poly-calc>
+                    <div class="poly-calc__bar">
+                        <div class="poly-calc__bar-left">
+                         <!-- Калькулятор стоимости (скрыт на странице, код сохранён) -->
+        <section id="calculator" class="calculator-section is-hidden" hidden aria-hidden="true">
+            <div class="container">
+                <div class="poly-calc" data-poly-calc>
+                    <div class="poly-calc__bar">
+                        <div class="poly-calc__bar-left">
+                            <span class="poly-calc__pill">КАЛЬКУЛЯТОР</span>
+                            <h2 class="poly-calc__title">Калькулятор стоимости курса</h2>
+                        </div>
+                        <span class="poly-calc__hint">мгновенный пересчёт при любом изменении</span>
+                    </div>
+
+                    <form class="poly-calc__body" novalidate>
+                        <div class="poly-calc__controls">
+                            <!-- Продолжительность занятия -->
+                            <div class="poly-block">
+                                <div class="poly-label">ПРОДОЛЖИТЕЛЬНОСТЬ ЗАНЯТИЯ</div>
+                                <div class="duration-pills" role="group" aria-label="Продолжительность занятия">
+                                    <button type="button" class="duration-pill" data-duration="45" aria-pressed="false">45 мин</button>
+                                    <button type="button" class="duration-pill is-active" data-duration="60" aria-pressed="true">60 мин</button>
+                                    <button type="button" class="duration-pill" data-duration="90" aria-pressed="false">90 мин</button>
+                                </div>
+                            </div>
+
+                            <!-- Количество занятий -->
+                            <div class="poly-block">
+                                <label for="lessons-range" class="poly-label">КОЛИЧЕСТВО ЗАНЯТИЙ</label>
+                                <div class="stepper-row">
+                                    <button type="button" class="stepper-btn" data-step="-1" aria-label="Уменьшить количество занятий">−</button>
+                                    <span id="lessons-count-display" class="stepper-value" aria-live="polite">8</span>
+                                    <button type="button" class="stepper-btn" data-step="1" aria-label="Увеличить количество занятий">+</button>
+                                    <input
+                                        type="range"
+                                        id="lessons-range"
+                                        class="range-slider"
+                                        min="1"
+                                        max="24"
+                                        step="1"
+                                        value="8"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Тариф -->
+                            <div class="poly-block">
+                                <div class="poly-label">ТАРИФ</div>
+                                <div class="tariff-stack" role="radiogroup" aria-label="Выбор тарифа">
+                                    <label class="tariff-option">
+                                        <input type="radio" name="tariff" value="profitable">
+                                        <span class="tariff-radio-dot" aria-hidden="true"></span>
+                                        <span class="tariff-option__body">
+                                            <span class="tariff-option__head">
+                                                <strong class="tariff-option__name">Выгодный</strong>
+                                                <span class="tariff-option__coef">×1.0</span>
+                                            </span>
+                                            <span class="tariff-option__desc">Дешевле, но без отмен и переносов</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="tariff-option is-selected">
+                                        <input type="radio" name="tariff" value="comfortable" checked>
+                                        <span class="tariff-radio-dot" aria-hidden="true"></span>
+                                        <span class="tariff-option__body">
+                                            <span class="tariff-option__head">
+                                                <strong class="tariff-option__name">Комфортный</strong>
+                                                <span class="tariff-option__coef">×1.35</span>
+                                            </span>
+                                            <span class="tariff-option__desc">Дороже, но можно отменять уроки</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="tariff-option">
+                                        <input type="radio" name="tariff" value="intensive">
+                                        <span class="tariff-radio-dot" aria-hidden="true"></span>
+                                        <span class="tariff-option__body">
+                                            <span class="tariff-option__head">
+                                                <strong class="tariff-option__name">Усиленный</strong>
+                                                <span class="tariff-option__coef">×1.8</span>
+                                            </span>
+                                            <span class="tariff-option__desc">Избранные преподаватели и сопровождение методиста</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая панель результата -->
+                        <aside class="poly-calc__summary" aria-live="polite">
+                            <span class="summary-kicker">ПРИМЕРНАЯ СТОИМОСТЬ</span>
+                            <div id="calc-total" class="summary-total">15 120 ₽</div>
+                            <div id="calc-per-lesson" class="summary-sub">1 890 ₽ за занятие</div>
+                            <div id="calc-formula" class="summary-formula-box">1400 × 8 × 1.35</div>
+                            <button type="submit" class="btn btn-primary summary-submit">Записаться на курс</button>
+                            <p id="calc-status" class="summary-status"></p>
+                        </aside>
+                    </form>
+
+                    <div class="poly-calc__footer">
+                        Тест-кейс дня 8: 60 мин × 8 × Комфортный = 15 120 ₽. PRICE: 45→1100, 60→1400, 90→1900.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/slider.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+
+</html>
+<!-- Калькулятор стоимости -->
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="calc-widget" data-calc-widget>
+                    <div class="calc-widget__top">
+                        <div class="calc-widget__heading">
+                            <span class="calc-badge">КАЛЬКУЛЯТОР</span>
+                            <h2 class="calc-widget__title">Калькулятор стоимости курса</h2>
+                        </div>
+                        <span class="calc-widget__note">мгновенный пересчёт при любом изменении</span>
+                    </div>
+
+                    <form class="calc-widget__grid" novalidate>
+                        <div class="calc-widget__controls">
+                            <!-- Продолжительность занятия -->
+                            <div class="calc-group">
+                                <span class="calc-label">ПРОДОЛЖИТЕЛЬНОСТЬ ЗАНЯТИЯ</span>
+                                <div class="duration-group" role="group" aria-label="Продолжительность занятия">
+                                    <button type="button" class="duration-btn" data-duration="45" aria-pressed="false">45 мин</button>
+                                    <button type="button" class="duration-btn is-active" data-duration="60" aria-pressed="true">60 мин</button>
+                                    <button type="button" class="duration-btn" data-duration="90" aria-pressed="false">90 мин</button>
+                                </div>
+                            </div>
+
+                            <!-- Количество занятий -->
+                            <div class="calc-group">
+                                <label for="calc-range" class="calc-label">КОЛИЧЕСТВО ЗАНЯТИЙ</label>
+                                <div class="lessons-control">
+                                    <button type="button" class="step-btn" data-step="-1" aria-label="Уменьшить количество занятий">−</button>
+                                    <span id="calc-lessons-val" class="lessons-count" aria-live="polite">8</span>
+                                    <button type="button" class="step-btn" data-step="1" aria-label="Увеличить количество занятий">+</button>
+                                    <input
+                                        type="range"
+                                        id="calc-range"
+                                        class="lessons-slider"
+                                        min="1"
+                                        max="24"
+                                        step="1"
+                                        value="8"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Тариф -->
+                            <div class="calc-group">
+                                <span class="calc-label">ТАРИФ</span>
+                                <div class="tariff-list" role="radiogroup" aria-label="Выбор тарифа">
+                                    <label class="tariff-item">
+                                        <input type="radio" name="tariff" value="profitable">
+                                        <span class="tariff-indicator" aria-hidden="true"></span>
+                                        <span class="tariff-info">
+                                            <span class="tariff-top">
+                                                <strong class="tariff-name">Выгодный</strong>
+                                                <span class="tariff-rate">×1.0</span>
+                                            </span>
+                                            <span class="tariff-sub">Дешевле, но без отмен и переносов</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="tariff-item is-selected">
+                                        <input type="radio" name="tariff" value="comfortable" checked>
+                                        <span class="tariff-indicator" aria-hidden="true"></span>
+                                        <span class="tariff-info">
+                                            <span class="tariff-top">
+                                                <strong class="tariff-name">Комфортный</strong>
+                                                <span class="tariff-rate">×1.35</span>
+                                            </span>
+                                            <span class="tariff-sub">Дороже, но можно отменять уроки</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="tariff-item">
+                                        <input type="radio" name="tariff" value="intensive">
+                                        <span class="tariff-indicator" aria-hidden="true"></span>
+                                        <span class="tariff-info">
+                                            <span class="tariff-top">
+                                                <strong class="tariff-name">Усиленный</strong>
+                                                <span class="tariff-rate">×1.8</span>
+                                            </span>
+                                            <span class="tariff-sub">Избранные преподаватели и сопровождение методиста</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правый блок: стоимость -->
+                        <aside class="calc-widget__result" aria-live="polite">
+                            <span class="result-kicker">ПРИМЕРНАЯ СТОИМОСТЬ</span>
+                            <div id="calc-price-total" class="result-amount">15 120 ₽</div>
+                            <div id="calc-price-unit" class="result-unit">1 890 ₽ за занятие</div>
+                            <div id="calc-price-formula" class="result-formula">1400 × 8 × 1.35</div>
+                            <button type="submit" class="btn btn-primary result-cta">Записаться на курс</button>
+                            <p id="calc-feedback" class="result-feedback"></p>
+                        </aside>
+                    </form>
+
+                    <div class="calc-widget__bottom">
+                        Тест-кейс дня 8: 60 мин × 8 × Комфортный = 15 120 ₽. PRICE: 45→1100, 60→1400, 90→1900.
+                    </div>
+                </div>
+            </div>
+        </section>
