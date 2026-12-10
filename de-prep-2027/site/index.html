@@ -75,3 +75,870 @@
 </body>
 
 </html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaFlowPro — Запись на курс и калькулятор</title>
+  <style>
+    :root {
+      --bg-page: #F7F9FC;
+      --card-bg: #FFFFFF;
+      --card-header: #E9EFF6;
+      --card-border: #DCE4EE;
+      --navy-badge: #0A2540;
+      --primary: #009DFF;
+      --primary-hover: #0088E0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --input-border: #CBD5E1;
+      --req-star: #EF4444;
+      --error: #DC2626;
+      --error-bg: #FEF2F2;
+      --ok: #15803D;
+      --ok-bg: #F0FDF4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 36px 20px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .signup-card,
+    .calc-widget {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .signup-card__header,
+    .calc-widget__top {
+      background-color: var(--card-header);
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .signup-card__title-group,
+    .calc-widget__heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-pill,
+    .calc-badge {
+      background-color: var(--navy-badge);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .signup-card__title,
+    .calc-widget__title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .signup-card__hint,
+    .calc-widget__note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .signup-card__body {
+      padding: 28px 28px 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #475569;
+      margin-bottom: 7px;
+    }
+
+    .field label i {
+      font-style: normal;
+      color: var(--req-star);
+      margin-left: 2px;
+    }
+
+    .field input[type="text"],
+    .field input[type="tel"],
+    .field input[type="email"],
+    .field select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--input-border);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .field input::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 157, 255, 0.16);
+    }
+
+    .checkbox-label {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 10px;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      color: #334155 !important;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0 !important;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field--error input[type="text"],
+    .field--error input[type="tel"],
+    .field--error input[type="email"],
+    .field--error select {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .field--error input:focus,
+    .field--error select:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .field__error {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--error);
+      display: none;
+    }
+
+    .field--error .field__error {
+      display: block;
+    }
+
+    .btn-submit,
+    .btn.btn-primary {
+      width: 100%;
+      height: 48px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 157, 255, 0.28);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover,
+    .btn.btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-submit:active,
+    .btn.btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status--ok {
+      display: block;
+      color: var(--ok);
+      background-color: var(--ok-bg);
+      border: 1px solid #86EFAC;
+    }
+
+    .signup-card__footer,
+    .calc-widget__bottom {
+      padding: 12px 28px;
+      background-color: #F8FAFC;
+      border-top: 1px dashed var(--card-border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Стили калькулятора */
+    .calculator-section {
+      margin-top: 32px;
+    }
+
+    .calculator-section.is-hidden {
+      display: none;
+    }
+
+    .calc-widget__grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      padding: 28px;
+    }
+
+    .calc-widget__controls {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .duration-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .duration-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--input-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .duration-btn.is-active {
+      border-color: var(--primary);
+      background: rgba(0, 157, 255, 0.1);
+      color: var(--primary-hover);
+    }
+
+    .lessons-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--input-border);
+      background: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lessons-count {
+      min-width: 28px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .lessons-slider {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .tariff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tariff-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .tariff-item.is-selected {
+      border-color: var(--primary);
+      background-color: rgba(0, 157, 255, 0.06);
+    }
+
+    .tariff-item input {
+      display: none;
+    }
+
+    .tariff-indicator {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 2px solid #94A3B8;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .tariff-item.is-selected .tariff-indicator {
+      border-color: var(--primary);
+    }
+
+    .tariff-item.is-selected .tariff-indicator::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .tariff-info {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .tariff-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tariff-rate {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+
+    .tariff-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-widget__result {
+      background: #F8FAFC;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .result-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .result-amount {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .result-unit {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .result-formula {
+      margin: 6px 0 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      font-family: monospace;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .result-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ok);
+      min-height: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .calc-widget__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .signup-card__header,
+      .signup-card__body,
+      .signup-card__footer,
+      .calc-widget__top,
+      .calc-widget__grid,
+      .calc-widget__bottom {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Форма записи -->
+    <section class="signup-card" aria-label="Форма записи на курс">
+      <div class="signup-card__header">
+        <div class="signup-card__title-group">
+          <span class="badge-pill">Запись</span>
+          <h2 class="signup-card__title">Запись на бесплатный урок</h2>
+        </div>
+        <span class="signup-card__hint">мгновенная проверка полей при заполнении</span>
+      </div>
+
+      <div class="signup-card__body">
+        <form id="signup" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fio">ФИО <i>*</i></label>
+              <input id="fio" name="fio" type="text" required
+                     placeholder="Иванов Иван Иванович" autocomplete="name">
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон <i>*</i></label>
+              <input id="phone" name="phone" type="tel" required
+                     placeholder="+7(___)-___-__-__" autocomplete="tel">
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Электронная почта <i>*</i></label>
+              <input id="email" name="email" type="email" required
+                     placeholder="you@example.ru" autocomplete="email">
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="course">Курс <i>*</i></label>
+              <select id="course" name="course" required>
+                <option value="">— выберите курс —</option>
+                <option value="spoken">Разговорный английский (от 800 ₽ / урок)</option>
+                <option value="business">Деловой английский (от 1 200 ₽ / урок)</option>
+                <option value="exams">Подготовка к IELTS / TOEFL (от 1 400 ₽ / урок)</option>
+              </select>
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field field--full">
+              <label class="checkbox-label" for="agree">
+                <input id="agree" name="agree" type="checkbox" required>
+                <span>Согласен на обработку персональных данных <i>*</i></span>
+              </label>
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field field--full">
+              <button type="submit" class="btn-submit">Записаться на курс</button>
+              <div id="formStatus" class="form-status" role="status"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="signup-card__footer">
+        Правила проверки: ФИО — кириллица и пробелы; телефон — +7(XXX)-XXX-XX-XX (8 заменяется на 7); все поля обязательны.
+      </div>
+    </section>
+
+    <!-- Калькулятор стоимости -->
+    <section id="calculator" class="calculator-section is-hidden" hidden aria-hidden="true">
+      <div class="calc-widget" data-calc-widget>
+        <div class="calc-widget__top">
+          <div class="calc-widget__heading">
+            <span class="calc-badge">КАЛЬКУЛЯТОР</span>
+            <h2 class="calc-widget__title">Калькулятор стоимости курса</h2>
+          </div>
+          <span class="calc-widget__note">мгновенный пересчёт при любом изменении</span>
+        </div>
+
+        <form class="calc-widget__grid" novalidate>
+          <div class="calc-widget__controls">
+            <!-- Продолжительность занятия -->
+            <div class="calc-group">
+              <span class="calc-label">ПРОДОЛЖИТЕЛЬНОСТЬ ЗАНЯТИЯ</span>
+              <div class="duration-group" role="group" aria-label="Продолжительность занятия">
+                <button type="button" class="duration-btn" data-duration="45" aria-pressed="false">45 мин</button>
+                <button type="button" class="duration-btn is-active" data-duration="60" aria-pressed="true">60 мин</button>
+                <button type="button" class="duration-btn" data-duration="90" aria-pressed="false">90 мин</button>
+              </div>
+            </div>
+
+            <!-- Количество занятий -->
+            <div class="calc-group">
+              <label for="calc-range" class="calc-label">КОЛИЧЕСТВО ЗАНЯТИЙ</label>
+              <div class="lessons-control">
+                <button type="button" class="step-btn" data-step="-1" aria-label="Уменьшить количество занятий">−</button>
+                <span id="calc-lessons-val" class="lessons-count" aria-live="polite">8</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="Увеличить количество занятий">+</button>
+                <input
+                  type="range"
+                  id="calc-range"
+                  class="lessons-slider"
+                  min="1"
+                  max="24"
+                  step="1"
+                  value="8"
+                >
+              </div>
+            </div>
+
+            <!-- Тариф -->
+            <div class="calc-group">
+              <span class="calc-label">ТАРИФ</span>
+              <div class="tariff-list" role="radiogroup" aria-label="Выбор тарифа">
+                <label class="tariff-item">
+                  <input type="radio" name="tariff" value="profitable">
+                  <span class="tariff-indicator" aria-hidden="true"></span>
+                  <span class="tariff-info">
+                    <span class="tariff-top">
+                      <strong class="tariff-name">Выгодный</strong>
+                      <span class="tariff-rate">×1.0</span>
+                    </span>
+                    <span class="tariff-sub">Дешевле, но без отмен и переносов</span>
+                  </span>
+                </label>
+
+                <label class="tariff-item is-selected">
+                  <input type="radio" name="tariff" value="comfortable" checked>
+                  <span class="tariff-indicator" aria-hidden="true"></span>
+                  <span class="tariff-info">
+                    <span class="tariff-top">
+                      <strong class="tariff-name">Комфортный</strong>
+                      <span class="tariff-rate">×1.35</span>
+                    </span>
+                    <span class="tariff-sub">Дороже, но можно отменять уроки</span>
+                  </span>
+                </label>
+
+                <label class="tariff-item">
+                  <input type="radio" name="tariff" value="intensive">
+                  <span class="tariff-indicator" aria-hidden="true"></span>
+                  <span class="tariff-info">
+                    <span class="tariff-top">
+                      <strong class="tariff-name">Усиленный</strong>
+                      <span class="tariff-rate">×1.8</span>
+                    </span>
+                    <span class="tariff-sub">Избранные преподаватели и сопровождение методиста</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правый блок: стоимость -->
+          <aside class="calc-widget__result" aria-live="polite">
+            <span class="result-kicker">ПРИМЕРНАЯ СТОИМОСТЬ</span>
+            <div id="calc-price-total" class="result-amount">15 120 ₽</div>
+            <div id="calc-price-unit" class="result-unit">1 890 ₽ за занятие</div>
+            <div id="calc-price-formula" class="result-formula">1400 × 8 × 1.35</div>
+            <button type="submit" class="btn btn-primary result-cta">Записаться на курс</button>
+            <p id="calc-feedback" class="result-feedback"></p>
+          </aside>
+        </form>
+
+        <div class="calc-widget__bottom">
+          Тест-кейс дня 8: 60 мин × 8 × Комфортный = 15 120 ₽. PRICE: 45→1100, 60→1400, 90→1900.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('signup');
+    const fio = document.getElementById('fio');
+    const phone = document.getElementById('phone');
+    const email = document.getElementById('email');
+    const course = document.getElementById('course');
+    const agree = document.getElementById('agree');
+    const formStatus = document.getElementById('formStatus');
+    const calculatorSection = document.getElementById('calculator');
+
+    const RE_FIO   = /^[А-Яа-яЁё\s]+$/;
+    const RE_PHONE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
+    const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    phone.addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '');
+      if (!digits) {
+        e.target.value = '';
+        validateField(phone);
+        return;
+      }
+      if (digits[0] === '8') digits = '7' + digits.slice(1);
+      if (digits[0] !== '7') digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7';
+      if (digits.length > 1) formatted += '(' + digits.slice(1, 4);
+      if (digits.length >= 4) formatted += ')';
+      if (digits.length > 4) formatted += '-' + digits.slice(4, 7);
+      if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+      if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+
+      e.target.value = formatted;
+      validateField(phone);
+    });
+
+    function setFieldError(input, message) {
+      const field = input.closest('.field');
+      const errorEl = field.querySelector('.field__error');
+      if (message) {
+        field.classList.add('field--error');
+        errorEl.textContent = message;
+        return false;
+      }
+      field.classList.remove('field--error');
+      errorEl.textContent = '';
+      return true;
+    }
+
+    function validateField(input) {
+      const val = input.value.trim();
+
+      if (input === fio) {
+        if (!val) return setFieldError(fio, 'Введите ФИО');
+        if (!RE_FIO.test(val)) return setFieldError(fio, 'Используйте только кириллицу и пробелы');
+        return setFieldError(fio, '');
+      }
+      if (input === phone) {
+        if (!val) return setFieldError(phone, 'Введите номер телефона');
+        if (!RE_PHONE.test(val)) return setFieldError(phone, 'Формат: +7(XXX)-XXX-XX-XX');
+        return setFieldError(phone, '');
+      }
+      if (input === email) {
+        if (!val) return setFieldError(email, 'Введите электронную почту');
+        if (!RE_EMAIL.test(val)) return setFieldError(email, 'Введите корректный адрес почты');
+        return setFieldError(email, '');
+      }
+      if (input === course) {
+        if (!val) return setFieldError(course, 'Выберите курс из списка');
+        return setFieldError(course, '');
+      }
+      if (input === agree) {
+        if (!agree.checked) return setFieldError(agree, 'Необходимо согласие на обработку данных');
+        return setFieldError(agree, '');
+      }
+      return true;
+    }
+
+    fio.addEventListener('input', () => validateField(fio));
+    email.addEventListener('input', () => validateField(email));
+    course.addEventListener('change', () => validateField(course));
+    agree.addEventListener('change', () => validateField(agree));
+
+    function openCalculator(selectedCourse) {
+      calculatorSection.classList.remove('is-hidden');
+      calculatorSection.removeAttribute('hidden');
+      calculatorSection.setAttribute('aria-hidden', 'false');
+
+      // Опционально подбираем тариф по выбранному курсу
+      const tariffMap = {
+        spoken: 'profitable',
+        business: 'comfortable',
+        exams: 'intensive'
+      };
+      if (tariffMap[selectedCourse]) {
+        const radio = calculatorSection.querySelector(`input[name="tariff"][value="${tariffMap[selectedCourse]}"]`);
+        if (radio) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change'));
+        }
+      }
+
+      window.location.hash = 'calculator';
+      calculatorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const valid =
+        validateField(fio) &
+        validateField(phone) &
+        validateField(email) &
+        validateField(course) &
+        validateField(agree);
+
+      if (valid) {
+        formStatus.textContent = 'Данные проверены! Переходим к калькулятору стоимости...';
+        formStatus.classList.add('form-status--ok');
+        openCalculator(course.value);
+      }
+    });
+
+    // Логика калькулятора
+    const BASE_PRICES = { 45: 1100, 60: 1400, 90: 1900 };
+    const TARIFF_COEFS = { profitable: 1.0, comfortable: 1.35, intensive: 1.8 };
+
+    let duration = 60;
+    let lessons = 8;
+    let tariff = 'comfortable';
+
+    const durationBtns = calculatorSection.querySelectorAll('.duration-btn');
+    const stepBtns = calculatorSection.querySelectorAll('.step-btn');
+    const rangeInput = document.getElementById('calc-range');
+    const lessonsValEl = document.getElementById('calc-lessons-val');
+    const tariffItems = calculatorSection.querySelectorAll('.tariff-item');
+    const totalEl = document.getElementById('calc-price-total');
+    const unitEl = document.getElementById('calc-price-unit');
+    const formulaEl = document.getElementById('calc-price-formula');
+    const calcForm = calculatorSection.querySelector('.calc-widget__grid');
+    const calcFeedback = document.getElementById('calc-feedback');
+
+    function formatRub(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function recalculate() {
+      const base = BASE_PRICES[duration] ?? 1400;
+      const coef = TARIFF_COEFS[tariff] ?? 1.35;
+      const perLesson = Math.round(base * coef);
+      const total = perLesson * lessons;
+
+      lessonsValEl.textContent = String(lessons);
+      rangeInput.value = String(lessons);
+      totalEl.textContent = formatRub(total);
+      unitEl.textContent = `${formatRub(perLesson)} за занятие`;
+      formulaEl.textContent = `${base} × ${lessons} × ${coef}`;
+    }
+
+    durationBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        duration = Number(btn.dataset.duration);
+        durationBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        recalculate();
+      });
+    });
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.step);
+        lessons = Math.min(24, Math.max(1, lessons + delta));
+        recalculate();
+      });
+    });
+
+    rangeInput.addEventListener('input', () => {
+      lessons = Number(rangeInput.value);
+      recalculate();
+    });
+
+    tariffItems.forEach((item) => {
+      const radio = item.querySelector('input[type="radio"]');
+      radio.addEventListener('change', () => {
+        tariff = radio.value;
+        tariffItems.forEach((el) => {
+          el.classList.toggle('is-selected', el.querySelector('input').checked);
+        });
+        recalculate();
+      });
+    });
+
+    calcForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calcFeedback.textContent = `Выбран пакет: ${duration} мин, ${lessons} занятий (${totalEl.textContent}).`;
+    });
+
+    recalculate();
+  </script>
+</body>
+</html>
